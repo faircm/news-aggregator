@@ -8,4 +8,13 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    proxy: {
+      '/api-news': {
+        target: 'https://api.freenewsapi.io/v1/',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api-news/,'')
+      }
+    }
+  }
 })
